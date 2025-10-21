@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.6.0/math.js"
+        integrity="sha512-UuQC26OPo7O/ZQ67xAOTzBlQXFaSsJpguqrs+nFJL2GFG2+9Gm1RZzBTvEyM9aBy+cOzlJ4eNX0m2IGv2oPu1w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+
+    <form action="">
+        <input type="text" value='' readonly id="result">
+        <div class="column">
+            <button class="digit">7</button>
+            <button class="digit">4</button>
+            <button class="digit">1</button>
+            <button class="digit">0</button>
+            <button class="digit">8</button>
+            <button class="digit">5</button>
+            <button class="digit">2</button>
+            <button class="digit">.</button>
+            <button class="digit">9</button>
+            <button class="digit">6</button>
+            <button class="digit">3</button>
+            <button id="answer">=</button>
+            <button class="digit">*</button>
+            <button class="digit">-</button>
+            <button class="digit">+</button>
+            <button class="digit">/</button>
+        </div>
+        <div class="flex">
+            <button id="clear">CLEAR</button>
+            <button id="remove">X</button>
+        </div>
+
+        <p id="error"></p>
+    </form>
+
+
+
+
+
+
+    <script>
+
+        let digits = document.querySelectorAll('.digit');
+
+        digits.forEach(function (dig) {
+            dig.addEventListener('click', function (event) {
+                event.preventDefault()
+                document.getElementById('result').value += dig.innerHTML
+            })
+        })
+
+        document.getElementById('answer').addEventListener('click', function (event) {
+
+            event.preventDefault()
+            let expr = document.getElementById('result').value;
+
+            try {
+                document.getElementById('result').value = math.evaluate(expr)
+            }
+            catch {
+                document.getElementById('error').innerHTML = 'Wrong Expression'
+            }
+
+
+        })
+
+
+        document.getElementById('remove').addEventListener('click', function () {
+            event.preventDefault()
+            document.getElementById('result').value = document.getElementById('result').value.slice(0, -1)
+        })
+
+        document.getElementById('clear').addEventListener('click', function () {
+            event.preventDefault()
+            document.getElementById('result').value = ''
+        })
+
+
+
+
+    </script>
+
+</body>
+
+</html>
